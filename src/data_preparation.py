@@ -63,8 +63,11 @@ alerts['timestamp'] = [start_date + pd.Timedelta(seconds=i) for i in range(len(a
 # Ajouter des colonnes utiles pour l'analyse SIEM
 alerts['source_ip_anonyme'] = 'IP_' + (alerts.index % 1000).astype(str)  # IPs anonymisées
 alerts['destination_port'] = alerts['Destination Port']
-alerts['protocol'] = np.where(alerts['Flow Duration'] > 1000000, 'TCP', 
-                     np.where(alerts['Flow Duration'] > 100000, 'UDP', 'ICMP'))
+alerts['protocol'] = np.where(
+    alerts['Flow Duration'] > 1000000,  # ← virgule ici
+    'TCP',
+    np.where(alerts['Flow Duration'] > 100000, 'UDP', 'ICMP')
+)
 
 # Sélectionner les colonnes importantes pour le SIEM
 colonnes_siem = [
